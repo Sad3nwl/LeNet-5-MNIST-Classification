@@ -1,9 +1,10 @@
 # LeNet-5 MNIST Classification
 
-A deep learning project that implements and evaluates the **LeNet-5 convolutional neural network** on the MNIST handwritten-digit dataset using TensorFlow and Keras.
+A deep learning project exploring the **LeNet-5 convolutional neural network** for handwritten digit recognition using the MNIST dataset, TensorFlow, and Keras.
 
-## Project Overview
-Classify 28×28 grayscale handwritten digit images (0–9). The notebook covers preprocessing, architecture construction, parameter calculations, model training, evaluation, error analysis, and a bonus architecture experiment.
+## Overview
+
+This project builds a classic CNN architecture to classify grayscale images of handwritten digits (0–9). It also explores model performance through training curves, classification metrics, confusion-matrix analysis, and a comparison with a second CNN baseline.
 
 ## LeNet-5 Architecture
 
@@ -14,49 +15,52 @@ Classify 28×28 grayscale handwritten digit images (0–9). The notebook covers 
 | 3 | Conv2D | 16 filters, 5×5, valid, tanh | 10×10×16 |
 | 4 | AveragePooling2D | 2×2 | 5×5×16 |
 | 5 | Flatten | — | 400 |
-| 6 | Dense | 120, tanh | 120 |
-| 7 | Dense | 84, tanh | 84 |
-| 8 | Dense | 10, softmax | 10 |
+| 6 | Dense | 120 units, tanh | 120 |
+| 7 | Dense | 84 units, tanh | 84 |
+| 8 | Dense | 10 units, softmax | 10 |
 
 **Total trainable parameters: 61,706.**
 
-## Notebook Contents
-1. Load MNIST, inspect dataset shapes, and display ten labelled samples.
-2. Normalize pixel values to [0, 1] and add the channel dimension.
-3. Build LeNet-5 using Keras Sequential.
-4. Calculate parameter counts manually and verify with `model.summary()`.
-5. Compile using Adam (learning rate 0.001), sparse categorical cross-entropy, and accuracy.
-6. Train for 5 epochs (batch size 64, validation split 0.1).
-7. Plot training/validation loss and accuracy; discuss overfitting.
-8. Evaluate test accuracy.
-9. Display a classification report and identify the lowest digit F1-score.
-10. Visualize the confusion matrix and most frequent confusion.
-11. Show eight misclassified test images.
-12. Compare with a CNN baseline.
-13. Bonus: replace tanh with ReLU and average pooling with max pooling.
+## Project Workflow
+
+- Load and explore the MNIST dataset.
+- Normalize image pixel values and prepare the input shape.
+- Implement LeNet-5 with the Keras Sequential API.
+- Calculate and verify the model's trainable parameters.
+- Train the network and visualize training/validation performance.
+- Evaluate test accuracy and per-class precision, recall, and F1-score.
+- Analyze classification errors using a confusion matrix and misclassified examples.
+- Compare LeNet-5 with a second CNN baseline.
+- Experiment with ReLU activations and max pooling.
 
 ## Dataset
-MNIST is loaded through `keras.datasets.mnist` (60,000 training images and 10,000 test images). No manual download is required.
+
+MNIST is loaded directly through `keras.datasets.mnist`. It contains 60,000 training images and 10,000 test images, each with a 28×28 grayscale resolution.
 
 ## Technologies
-Python · TensorFlow · Keras · NumPy · Matplotlib · scikit-learn · pandas
+
+- Python
+- TensorFlow / Keras
+- NumPy
+- Matplotlib
+- scikit-learn
+- pandas
 
 ## Run in Google Colab
 
 [Open the notebook in Google Colab](https://colab.research.google.com/github/Sad3nwl/LeNet-5-MNIST-Classification/blob/main/LeNet5_MNIST_Classification.ipynb)
 
-Or run locally:
+To run locally:
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook
 ```
 
-## Experiment 6.2 Comparison — Important
-The university LMS resource may require login, and the exact Experiment 6.2 CNN architecture was not available when this repository was prepared. The notebook therefore includes a clearly labelled **reference CNN baseline**, not a verified copy of the course model. Replace it with the exact Experiment 6.2 architecture before claiming a direct course-model comparison.
-
 ## Results
-Training curves, test accuracy, classification metrics, confusion matrix, misclassified examples, and bonus results are generated when the notebook is run. No metrics are hard-coded.
+
+The notebook generates training and validation curves, test accuracy, a classification report, a confusion matrix, examples of incorrect predictions, and results from the bonus experiment when executed.
 
 ## Author
+
 **Sadeen Abdelrahman**
